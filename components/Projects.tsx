@@ -2,12 +2,57 @@
 
 const projects = [
     {
-        title: "Healthcare Claims Risk Engine",
-        subtitle: "Business Intelligence & Fraud Detection",
-        role: "Data Analyst",
+        title: "Semi-Supervised Dental X-ray Classification",
+        subtitle: "FixMatch and Mean Teacher on panoramic X-rays",
+        role: "Research project",
         description:
-            "Developed an automated fraud detection system for 40,000+ healthcare claims. Built SQL pipelines and Power BI dashboards that identified financial anomalies and projected a 40% reduction in manual audit hours.",
-        tools: ["SQL", "Power BI", "Python", "Excel (VBA)"],
+            "Tested whether semi-supervised learning recovers accuracy when only 20-50% of dental panoramic X-rays are labelled, with leak-free 5-fold evaluation. It does not: FixMatch and Mean Teacher match or trail the supervised baseline, while more labels raise macro-AUROC from 0.59 to 0.72.",
+        tools: ["PyTorch", "timm", "FixMatch", "Mean Teacher"],
+        link: "https://github.com/Rafi-Uddin15/dental-opg-ssl",
+        gradient: "linear-gradient(135deg, #0ea5e9, #6366f1)",
+        icon: "🦷",
+        illustration: {
+            bg: "linear-gradient(135deg, #0c4a6e, #1e1b4b)",
+            elements: ["neural", "shield"],
+        },
+    },
+    {
+        title: "Fish Fry Counting on Unseen Tanks",
+        subtitle: "An honest YOLO benchmark",
+        role: "Research project",
+        description:
+            "Showed that the public Fish Fry Dataset split leaks near-identical frames, then benchmarked YOLO detectors on whole tank sessions they never saw. Counting error rises by about 30% on unseen sessions; the best model counts live fry within 1.5% and flags 99.7% of frames with a dead fry.",
+        tools: ["Ultralytics YOLO", "Python", "Session-level CV"],
+        link: "https://github.com/Rafi-Uddin15/fish-fry-counting",
+        gradient: "linear-gradient(135deg, #0891b2, #22d3ee)",
+        icon: "🐟",
+        illustration: {
+            bg: "linear-gradient(135deg, #083344, #164e63)",
+            elements: ["sensor", "bar-chart"],
+        },
+    },
+    {
+        title: "Do Negative YouTube Comments Get More Likes?",
+        subtitle: "A within-video study on 834,778 comments",
+        role: "Research project",
+        description:
+            "Tested a claim that negative comments get 3.2 times more likes, on 3,958 trending videos with a within-video test fixed in advance. Negative comments rank no higher than positive ones; the original figure came from a single comment.",
+        tools: ["Python", "VADER", "NMF", "Wilcoxon test"],
+        link: "https://github.com/Rafi-Uddin15/youtube-comment-mining",
+        gradient: "linear-gradient(135deg, #dc2626, #f97316)",
+        icon: "💬",
+        illustration: {
+            bg: "linear-gradient(135deg, #450a0a, #7c2d12)",
+            elements: ["line-chart", "bar-chart"],
+        },
+    },
+    {
+        title: "Healthcare Claims Risk Engine",
+        subtitle: "Medicare provider fraud under an audit budget",
+        role: "Research project",
+        description:
+            "Asked whether provider-network features (shared beneficiaries and physicians) find fraudulent providers better than claim aggregates, using leakage-safe repeated CV on 5,410 providers. Aggregates reach PR-AUC about 0.70; network features carry signal alone but add under 0.005 on top.",
+        tools: ["scikit-learn", "XGBoost", "SHAP", "NetworkX"],
         link: "https://github.com/Rafi-Uddin15/Healthcare-Claims-Risk-Engine",
         gradient: "linear-gradient(135deg, #6366f1, #3b82f6)",
         icon: "📊",
@@ -18,11 +63,11 @@ const projects = [
     },
     {
         title: "RetiNet AI Suite",
-        subtitle: "Medical AI for Diabetic Retinopathy Detection",
+        subtitle: "Diabetic retinopathy grading with Grad-CAM",
         role: "AI Engineer",
         description:
-            "Built a production-grade AI application for diagnosing diabetic retinopathy from retinal images. Achieved 92% accuracy using Swin Transformers and integrated Explainable AI (Grad-CAM) to visualize disease indicators for doctors.",
-        tools: ["Python", "PyTorch", "Docker", "Streamlit"],
+            "Graded fundus photographs on the five-level DR scale with a Swin Transformer V2 and Grad-CAM, packaged as a local Streamlit app in Docker. Leakage-free 5-fold out-of-fold results on APTOS 2019: quadratic weighted kappa 0.907 and 83.6% five-grade accuracy.",
+        tools: ["PyTorch", "Swin Transformer", "Docker", "Streamlit"],
         link: "https://github.com/Rafi-Uddin15/RetiNet-Pro",
         gradient: "linear-gradient(135deg, #7c3aed, #a78bfa)",
         icon: "🧠",
@@ -32,13 +77,13 @@ const projects = [
         },
     },
     {
-        title: "Pharma Market Intelligence",
-        subtitle: "Predictive Analytics & Market Forecasting",
-        role: "Data Scientist",
+        title: "Illness Classification from Drug Attributes",
+        subtitle: "IEEE QPAIN 2025 paper",
+        role: "Co-author",
         description:
-            "Analyzed pharmaceutical market using 10,000+ drug records. Developed a predictive model with 99.52% accuracy for drug classification. Published findings at IEEE QPAIN 2025 conference.",
-        tools: ["Python", "Scikit-Learn", "Pandas", "Matplotlib"],
-        link: "https://github.com/Rafi-Uddin15",
+            "Compared six classifiers for predicting illness categories from drug attributes on the Indonesian Pharma-Safe Index dataset; XGBoost reached 99.52% accuracy, explained with SHAP values and chi-square tests. Published at IEEE QPAIN 2025.",
+        tools: ["Python", "XGBoost", "SHAP", "scikit-learn"],
+        link: "https://doi.org/10.1109/QPAIN66474.2025.11172160",
         gradient: "linear-gradient(135deg, #059669, #34d399)",
         icon: "💊",
         illustration: {
@@ -47,13 +92,13 @@ const projects = [
         },
     },
     {
-        title: "AI Air Quality Advisor",
-        subtitle: "IoT + AI Indoor Environmental Monitoring",
-        role: "AI & IoT Engineer",
+        title: "Air Quality Advisor",
+        subtitle: "Arduino indoor air monitor",
+        role: "IoT project",
         description:
-            "Built an AI-powered indoor environmental advisory system using Arduino sensors and real-time data analysis. The system monitors air quality and temperature and humidity then provides intelligent recommendations via an interactive Streamlit dashboard.",
-        tools: ["Python", "Arduino", "Streamlit", "Scikit-Learn"],
-        link: "https://github.com/Rafi-Uddin15",
+            "An Arduino logger (MQ-135 gas sensor, DHT11 temperature and humidity) streaming to a Streamlit dashboard with live gauges and rule-based ventilation advice.",
+        tools: ["Python", "Arduino", "Streamlit"],
+        link: "https://github.com/Rafi-Uddin15/Air-Quality-Advisor",
         gradient: "linear-gradient(135deg, #06b6d4, #22d3ee)",
         icon: "🌱",
         illustration: {
@@ -221,8 +266,8 @@ export default function Projects() {
                     maxWidth: 600,
                 }}
             >
-                A selection of projects showcasing my range from business intelligence
-                dashboards to production-grade AI systems and full-stack web apps.
+                Reproducible studies on public data, each with tests, CI and results reported as
+                measured, plus a published paper and two smaller builds.
             </p>
 
             <div
