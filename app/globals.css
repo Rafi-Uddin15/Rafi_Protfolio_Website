@@ -22,12 +22,35 @@
   --color-push-bar: #ff0051;
   --color-pull: #0062c4;
   --color-pull-bar: #008bfb;
+  /* buttons keep one magenta in both themes: white text is 5.55:1 on it */
+  --color-cta: #d1003f;
+  --color-cta-deep: #a3002f;
+  /* the dark contact band and footer, same in both themes */
+  --color-night: #0f1b2d;
+  --color-on-night: #f3f4f6;
 
   --font-display: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-jetbrains), ui-monospace, monospace;
 
   --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Dark theme, following the system setting. Ratios on paper #0b1220: ink 15.5, muted 8.6,
+ * push text 6.4, pull text 8.6; bars 4.8-5.0. */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-paper: #0b1220;
+    --color-sheet: #111a2b;
+    --color-ink: #e7eaf0;
+    --color-muted: #a7b0bf;
+    --color-rule: #26324a;
+    --color-rule-strong: #7b8494;
+    --color-push: #ff5c8a;
+    --color-pull: #6cb4ff;
+    --color-night: #060b14;
+    color-scheme: dark;
+  }
 }
 
 @layer base {

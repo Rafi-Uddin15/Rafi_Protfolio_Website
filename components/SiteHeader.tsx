@@ -4,6 +4,7 @@ import ScrollProgress from "./motion/ScrollProgress";
 
 const links = [
   { href: "/#research", label: "Research", always: true },
+  { href: "/#publication", label: "Publication", always: false },
   { href: "/#experience", label: "Experience", always: false },
   { href: "/#education", label: "Education", always: false },
   { href: "/#contact", label: "Contact", always: true },

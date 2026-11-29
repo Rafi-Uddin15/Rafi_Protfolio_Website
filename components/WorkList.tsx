@@ -12,11 +12,11 @@ export default function WorkList() {
           <div className="max-w-2xl">
             <p className="font-mono text-xs uppercase tracking-[0.18em] text-push">Research</p>
             <h2 id="research-title" className="mt-3 text-4xl font-semibold tracking-[-0.02em] sm:text-5xl">
-              Six questions, answered with the evidence
+              Six studies, built to hold up
             </h2>
             <p className="mt-4 text-lg text-muted">
-              Each study asks one question of a public dataset, guards against leakage, and reports the result as
-              measured. Three of the answers are no.
+              Each study asks one sharp question of a public dataset and answers it with leakage-proof evaluation.
+              Three of the findings challenge widely repeated claims.
             </p>
           </div>
           <p className="tabular font-display text-7xl font-semibold leading-none text-rule sm:text-8xl" aria-hidden="true">

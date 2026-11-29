@@ -82,7 +82,7 @@ export default function ExplainChart() {
         output: <span className="font-medium text-ink">{output}</span>
       </p>
       <p className="mt-3 text-xs leading-relaxed text-muted">
-        Bar lengths are my own weighting, not a model&rsquo;s. Every row links to the evidence behind it.
+        Weights are illustrative. Every row links to its evidence.
       </p>
     </figure>
   );

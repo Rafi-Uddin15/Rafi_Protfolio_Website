@@ -28,7 +28,7 @@ export default function Hero() {
 
           <LineReveal
             id="hero-title"
-            text="I test whether machine-learning results hold up, and report what I find."
+            text="I build machine-learning studies that hold up to scrutiny."
             className="text-[2.6rem] font-semibold leading-[1.02] tracking-[-0.03em] sm:text-6xl"
             delay={0.15}
           />
@@ -39,7 +39,7 @@ export default function Hero() {
             <div className="mt-8 flex flex-wrap items-center gap-3">
               <a
                 href="#research"
-                className="inline-flex min-h-12 items-center rounded-full bg-push px-6 font-medium text-white transition-[background-color,transform] duration-200 hover:bg-ink active:scale-[0.97]"
+                className="inline-flex min-h-12 items-center rounded-full bg-cta px-6 font-medium text-white transition-[background-color,transform] duration-200 hover:bg-cta-deep active:scale-[0.97]"
               >
                 See the research
               </a>

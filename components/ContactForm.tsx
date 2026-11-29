@@ -30,9 +30,9 @@ export default function ContactForm({ fallbackEmail }: { fallbackEmail: string }
 
   if (status.kind === "sent") {
     return (
-      <div role="status" className="rounded-2xl border border-paper/20 p-8">
+      <div role="status" className="rounded-2xl border border-on-night/20 p-8">
         <p className="font-display text-2xl font-semibold">Thanks, it&rsquo;s in my inbox.</p>
-        <p className="mt-2 text-paper/75">I reply within two working days, usually sooner.</p>
+        <p className="mt-2 text-on-night/75">I reply within two working days, usually sooner.</p>
         <button
           type="button"
           onClick={() => setStatus({ kind: "idle" })}
@@ -45,7 +45,7 @@ export default function ContactForm({ fallbackEmail }: { fallbackEmail: string }
   }
 
   const field =
-    "mt-2 block w-full rounded-lg border border-paper/25 bg-paper/5 px-4 py-3 text-paper placeholder:text-paper/45 focus:border-paper focus:outline-none";
+    "mt-2 block w-full rounded-lg border border-on-night/25 bg-on-night/5 px-4 py-3 text-on-night placeholder:text-on-night/45 focus:border-on-night focus:outline-none";
 
   return (
     <form
@@ -62,7 +62,7 @@ export default function ContactForm({ fallbackEmail }: { fallbackEmail: string }
           <input name="name" required maxLength={100} autoComplete="name" className={field} />
         </label>
         <label className="block text-sm font-medium">
-          Work email
+          Email
           <input name="email" type="email" required maxLength={200} autoComplete="email" className={field} />
         </label>
       </div>
@@ -90,11 +90,11 @@ export default function ContactForm({ fallbackEmail }: { fallbackEmail: string }
         <button
           type="submit"
           disabled={status.kind === "sending"}
-          className="rounded-full bg-push px-6 py-3 font-medium text-white transition-colors hover:bg-white hover:text-ink disabled:opacity-60"
+          className="rounded-full bg-cta min-h-12 px-6 py-3 font-medium text-white transition-colors hover:bg-white hover:text-night disabled:opacity-60"
         >
           {status.kind === "sending" ? "Sending…" : "Send to Rafi"}
         </button>
-        <p className="text-sm text-paper/70">Goes straight to my inbox. No mailing list.</p>
+        <p className="text-sm text-on-night/70">Goes straight to my inbox. No mailing list.</p>
       </div>
 
       {status.kind === "error" && (

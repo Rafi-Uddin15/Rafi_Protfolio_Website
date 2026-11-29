@@ -140,7 +140,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
         </Link>
         <Link
           href="/#contact"
-          className="inline-flex min-h-12 items-center rounded-full bg-push px-6 font-medium text-white transition-[background-color,transform] duration-200 hover:bg-ink active:scale-[0.97]"
+          className="inline-flex min-h-12 items-center rounded-full bg-cta px-6 font-medium text-white transition-[background-color,transform] duration-200 hover:bg-cta-deep active:scale-[0.97]"
         >
           Ask me about this study
         </Link>

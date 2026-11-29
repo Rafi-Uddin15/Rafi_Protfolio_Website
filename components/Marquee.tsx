@@ -3,9 +3,9 @@
 import { useState } from "react";
 
 const ITEMS = [
-  "Leak-free evaluation",
+  "Rigorous evaluation",
   "Reproducible studies",
-  "Negative results, reported",
+  "Tabular machine learning",
   "Explainable models",
   "Computer vision",
   "Medical imaging",

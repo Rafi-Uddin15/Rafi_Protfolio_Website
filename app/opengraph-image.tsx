@@ -13,7 +13,7 @@ export default function OpengraphImage() {
         <div style={{ display: "flex", flexDirection: "column" }}>
           <div style={{ fontSize: 30, color: "#4b5566" }}>Rafi Uddin, Machine Learning Research</div>
           <div style={{ fontSize: 64, fontWeight: 700, lineHeight: 1.05, marginTop: 16, maxWidth: 980 }}>
-            I test whether machine-learning results hold up, and report what I find.
+            I build machine-learning studies that hold up to scrutiny.
           </div>
         </div>
         <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>

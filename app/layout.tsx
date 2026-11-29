@@ -11,7 +11,7 @@ const sans = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swa
 const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-jetbrains", display: "swap", weight: ["400", "500"] });
 
 const description =
-  "Rafi Uddin builds reproducible machine-learning studies on public data (leak-free evaluation, results reported as measured) and co-authored an explainable-ML paper in IEEE Xplore. Applying for MSc programmes in AI and ML.";
+  "Rafi Uddin builds reproducible machine-learning studies on public data with leakage-proof evaluation and co-authored an explainable-ML paper in IEEE Xplore. Applying for MSc programmes in AI and ML.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -30,7 +30,12 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image", title: "Rafi Uddin, Machine Learning Research", description },
 };
 
-export const viewport: Viewport = { themeColor: "#f3f4f6" };
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#f3f4f6" },
+    { media: "(prefers-color-scheme: dark)", color: "#0b1220" },
+  ],
+};
 
 const personSchema = {
   "@context": "https://schema.org",

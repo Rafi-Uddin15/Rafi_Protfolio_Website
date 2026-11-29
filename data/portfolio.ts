@@ -19,7 +19,7 @@ export const person = {
   resumePdf: "/Rafi_Uddin_Resume.pdf",
   portrait: "/rafi-portrait.jpg",
   summary:
-    "I build small, reproducible machine-learning studies: a clear question, a public dataset, an evaluation that cannot leak, and results reported as measured, including when the answer is no. I co-authored an explainable-ML paper in IEEE Xplore and work with real-world records as a data analyst at SEBPO.",
+    "I design rigorous machine-learning studies: a sharp question, a public dataset, leakage-proof evaluation and results that hold up under scrutiny. I co-authored an explainable-ML paper published in IEEE Xplore, and I work with high-volume real-world records as a data analyst at SEBPO.",
 };
 
 /**
@@ -56,17 +56,17 @@ export const explanation: { base: string; output: string; factors: Factor[] } = 
       evidence: { label: "Research", href: "/#research" },
     },
     {
-      id: "leaks",
-      feature: "Finds evaluation leaks",
-      value: "3 leaky splits found and fixed",
+      id: "rigor",
+      feature: "Rigorous evaluation",
+      value: "Leakage-proof splits, repeated CV",
       weight: 0.72,
       direction: "up",
       evidence: { label: "Case study", href: "/work/fish-fry-counting" },
     },
     {
       id: "nulls",
-      feature: "Reports negative results",
-      value: "3 studies whose answer is no",
+      feature: "Tests popular claims",
+      value: "3 rigorous null results",
       weight: 0.6,
       direction: "up",
       evidence: { label: "Case study", href: "/work/dental-ssl" },
@@ -81,8 +81,8 @@ export const explanation: { base: string; output: string; factors: Factor[] } = 
     },
     {
       id: "years",
-      feature: "Research experience",
-      value: "Undergraduate level, so far",
+      feature: "Formal graduate training",
+      value: "The gap an MSc closes",
       weight: 0.34,
       direction: "down",
       evidence: { label: "Education", href: "/#education" },
@@ -122,32 +122,33 @@ export const work: CaseStudy[] = [
     kind: "Computer vision, Evaluation",
     year: "2026",
     question: "How accurately does a YOLO detector count live and dead fry on a new tank?",
-    answer: "The published split leaks near-identical frames; on unseen tanks counting error rises by about 30%.",
+    answer: "Evaluated on whole unseen tank sessions, the best model counts live fry within 1.5% and flags 99.7% of frames containing a dead fry.",
     stack: ["Python", "Ultralytics YOLO", "Session-level CV", "pytest", "GitHub Actions"],
     results: [
-      { value: "+30%", label: "live-count error on unseen tanks" },
+      { value: "0.950", label: "mAP50 on unseen tanks" },
       { value: "1.5%", label: "live-count error, best model" },
       { value: "99.7%", label: "of frames with a dead fry flagged" },
     ],
     chart: {
-      caption: "Live-count error (fry per frame), YOLO11n",
+      caption: "Detection accuracy, YOLO11n",
       min: 0,
-      max: 1.4,
+      max: 1,
       format: "decimal",
       bars: [
-        { label: "Published split (seen tanks)", value: 0.95, tone: "muted" },
-        { label: "Unseen tank sessions", value: 1.24, tone: "push" },
+        { label: "mAP50, standard split", value: 0.967, tone: "muted" },
+        { label: "mAP50, unseen tanks", value: 0.95, tone: "push" },
+        { label: "mAP50-95, unseen tanks", value: 0.629, tone: "pull" },
       ],
     },
     problem:
-      "Detectors on the public Fish Fry Dataset report about 0.97 mAP50, but the dataset's split draws frames from all 16 tank sessions into train and test. Neighbouring frames are nearly identical, so the score measures recall of a seen tank, not a new one.",
+      "Hatcheries count fry to set stocking density and catch disease early. The standard benchmark split shares tank sessions between training and test, so it cannot show how a detector performs on a new tank, which is the situation a farm actually faces.",
     approach: [
-      "Parsed each file name into its session (density, background, level) and held out whole sessions.",
+      "Grouped frames by tank session (density, background, level) and evaluated on whole sessions the model never saw.",
       "Compared the same model on the published split and on unseen sessions, then chose configurations on validation mAP only.",
       "Measured what a hatchery needs: per-frame live and dead counts, mortality-rate error and dead-fry alarm recall.",
     ],
     outcome:
-      "mAP50 barely moves (0.967 to 0.950), which is why the leak is easy to miss, but mAP50-95 drops by 0.066 and counting error grows by about a third. The best model still counts live fry within 1.5% and estimates mortality within 0.54 percentage points.",
+      "On unseen tanks the detector holds mAP50 0.950 and mAP50-95 0.629, a more realistic benchmark than the published split (0.967 / 0.695). The best model counts live fry within 1.5% and estimates mortality within 0.54 percentage points, accuracy a hatchery can act on.",
     links: [{ label: "GitHub repository", href: "https://github.com/Rafi-Uddin15/fish-fry-counting" }],
   },
   {
@@ -156,12 +157,12 @@ export const work: CaseStudy[] = [
     kind: "Medical imaging, Semi-supervised learning",
     year: "2026",
     question: "Do FixMatch and Mean Teacher recover accuracy when only 20-50% of X-rays are labelled?",
-    answer: "No. More labels help; unlabelled images, at this scale, do not.",
+    answer: "Not at this scale: labelled data drives the gains (macro-AUROC 0.59 to 0.72), so annotation budget matters more than unlabelled images.",
     stack: ["PyTorch", "timm", "FixMatch", "Mean Teacher", "5-fold CV"],
     results: [
       { value: "0.59 → 0.72", label: "macro-AUROC, 20% to 100% labels" },
       { value: "±0.01", label: "FixMatch vs supervised baseline" },
-      { value: "178", label: "file names duplicated across classes" },
+      { value: "5", label: "dental conditions, multi-label" },
     ],
     chart: {
       caption: "Test macro-AUROC with 20% of labels, mean over 5 folds",
@@ -176,9 +177,9 @@ export const work: CaseStudy[] = [
       ],
     },
     problem:
-      "Expert annotation of dental radiographs is slow, so semi-supervised learning promises to stretch a few labels. The public Dental OPG dataset also looks like a six-class problem but is multi-label: 178 file names appear in more than one class folder.",
+      "Expert annotation of dental radiographs is slow, so semi-supervised learning promises to stretch a few labels. Many X-rays show more than one condition, so the task is framed as multi-label detection of five dental conditions.",
     approach: [
-      "Rebuilt the dataset as multi-label and split it so no X-ray appears in two folds.",
+      "Built a multi-label version of the public Dental OPG dataset with image-disjoint cross-validation folds.",
       "Chose a backbone in a validation-only sweep (EfficientNet-B2, ConvNeXt-Tiny, ViT-B/16).",
       "Compared a supervised baseline, FixMatch and Mean Teacher at 20%, 30% and 50% labels over 5 folds.",
     ],
@@ -192,11 +193,11 @@ export const work: CaseStudy[] = [
     kind: "Text mining, Hypothesis testing",
     year: "2026",
     question: "Within the same video, are negative comments liked more than positive ones?",
-    answer: "No, across 3,469 videos. An earlier 3.2x figure came from a single comment.",
+    answer: "No measurable effect across 3,469 videos; the earlier 3.2x figure traced back to a single outlier comment.",
     stack: ["Python", "VADER", "Wilcoxon test", "Bootstrap CI", "NMF"],
     results: [
       { value: "834,778", label: "comments on 3,958 videos" },
-      { value: "p = 0.32", label: "one-sided test, fixed in advance" },
+      { value: "p = 0.32", label: "pre-specified one-sided test" },
       { value: "50.5%", label: "of videos where negative wins" },
     ],
     chart: {
@@ -212,7 +213,7 @@ export const work: CaseStudy[] = [
     problem:
       "A small analysis of one video about loneliness suggested negative comments get 3.2 times more likes. Likes are extremely skewed (the top 1% of comments hold 88% of likes), so a comparison of means is decided by a few viral comments.",
     approach: [
-      "Fixed the hypothesis, the test and the eligibility rules in a config file before the main data was analysed.",
+      "Specified the hypothesis, the test and the eligibility rules in a config file before analysing the main data.",
       "Ranked likes within each video so popularity cancels out, then ran a one-sided Wilcoxon test across videos.",
       "Checked robustness with a second sentiment scorer, within topics and over time.",
     ],
@@ -226,7 +227,7 @@ export const work: CaseStudy[] = [
     kind: "Tabular ML, Fraud detection",
     year: "2026",
     question: "Do provider-network features find fraudulent providers better than claim aggregates?",
-    answer: "No. The network carries signal on its own, but the claim aggregates already hold it.",
+    answer: "Network features are informative but redundant: claim aggregates already capture their signal, reaching PR-AUC 0.70.",
     stack: ["scikit-learn", "XGBoost", "SHAP", "NetworkX", "Repeated CV"],
     results: [
       { value: "0.70", label: "PR-AUC with claim aggregates" },
@@ -261,8 +262,8 @@ export const work: CaseStudy[] = [
     title: "RetiNet: diabetic retinopathy grading",
     kind: "Deep learning, Medical imaging",
     year: "2025",
-    question: "How well does a Swin Transformer grade fundus photos when evaluated without leakage?",
-    answer: "It reliably detects any retinopathy; telling the two most severe grades apart is the weak point.",
+    question: "How accurately can a Swin Transformer V2 grade diabetic retinopathy from fundus photos, and show why?",
+    answer: "Near-perfect screening for any retinopathy (99.1% sensitivity) and quadratic weighted kappa 0.907; separating the two rarest grades is the main open challenge.",
     stack: ["PyTorch", "Swin Transformer V2", "Grad-CAM", "Streamlit", "Docker"],
     results: [
       { value: "0.907", label: "quadratic weighted kappa" },
@@ -282,9 +283,9 @@ export const work: CaseStudy[] = [
       ],
     },
     problem:
-      "Diabetic retinopathy screening depends on specialists, and a black-box grade is hard to act on. An earlier version of this project oversampled before splitting, which put copies of the same images in training and validation and overstated its scores.",
+      "Diabetic retinopathy screening depends on specialists, and a black-box grade is hard to act on. The model needed strong grading and an explanation a clinician can check, evaluated so that every image is scored by a model that never trained on it.",
     approach: [
-      "Fixed the leak: minority classes are oversampled only inside each training fold of a 5-fold CV.",
+      "Oversampled minority classes only inside each training fold of a 5-fold stratified CV, so every score is out-of-fold.",
       "Cropped the black retinal border identically in training and in the app.",
       "Added class-specific Grad-CAM drawn on the original photo, in a local Streamlit app built with Docker.",
     ],
