@@ -39,3 +39,11 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+.vercel
+
+# Personal career files kept beside the site, never published
+.career-agent/
+CV_OUTPUT/
+*.docx
+.claude/
